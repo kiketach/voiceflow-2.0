@@ -1,0 +1,176 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "voiceflow"
+version = "2.0.0"
+description = "VoiceFlow 2.0 - Herramienta de transcripción de voz profesional para programadores"
+authors = [
+    {name = "Tu Nombre", email = "tu-email@ejemplo.com"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+keywords = ["voice", "speech-to-text", "transcription", "productivity", "programming"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "PyQt6>=6.6.0",
+    "pyaudio>=0.2.13",
+    "numpy>=1.24.0",
+    "google-cloud-speech>=2.21.0",
+    "google-auth>=2.23.0",
+    "pyperclip>=1.8.0",
+    "pyautogui>=0.9.53",
+    "pynput>=1.7.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+]
+build = [
+    "pyinstaller>=5.13.0",
+    "auto-py-to-exe>=2.32.0",
+]
+extras = [
+    "winshell>=0.6; sys_platform=='win32'",
+    "pywin32>=306; sys_platform=='win32'",
+]
+
+[project.urls]
+Homepage = "https://github.com/tu-usuario/voiceflow"
+Repository = "https://github.com/tu-usuario/voiceflow.git"
+Documentation = "https://github.com/tu-usuario/voiceflow#readme"
+Issues = "https://github.com/tu-usuario/voiceflow/issues"
+
+[project.scripts]
+voiceflow = "voiceflow_2:main"
+vf = "voiceflow_2:main"
+
+[project.gui-scripts]
+voiceflow-gui = "voiceflow_2:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "voiceflow_2.py",
+    "config.py",
+    "word_corrections.json",
+    "word_corrections_extended.json",
+    "install_voiceflow2.py",
+    "README.md",
+    "pyproject.toml",
+]
+
+# Configuración de herramientas de desarrollo
+[tool.black]
+line-length = 100
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+  | __pycache__
+)/
+'''
+
+[tool.flake8]
+max-line-length = 100
+extend-ignore = ["E203", "W503"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    ".eggs",
+    "*.egg",
+]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pyaudio.*",
+    "pynput.*",
+    "pystray.*",
+    "pyautogui.*",
+    "pyperclip.*",
+    "google.cloud.*",
+    "google.oauth2.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--verbose",
+    "--tb=short",
+    "--strict-markers",
+    "--disable-warnings",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+# Configuración para UV
+[tool.uv]
+dev-dependencies = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+    "flake8>=4.0.0",
+    "mypy>=1.0.0",
+    "pre-commit>=3.0.0",
+    "pyinstaller>=5.13.0",
+]
+
+[tool.uv.sources]
+# Configurar fuentes de paquetes si es necesario

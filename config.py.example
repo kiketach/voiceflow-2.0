@@ -1,0 +1,39 @@
+# Configuración de Voice Flow
+# Copia este archivo como 'config.py' y modifícalo con tus credenciales de Google Cloud
+
+# Google Cloud Configuration
+GOOGLE_APPLICATION_CREDENTIALS = "service-account-key.json"
+GOOGLE_CLOUD_PROJECT = "tu-project-id-aqui"  # Reemplaza con tu Project ID
+
+# Audio Configuration - Optimizado para funcionar como Wispr Flow
+AUDIO_SAMPLE_RATE = 44100  # Aumentado para mejor calidad de audio
+AUDIO_CHUNK_SIZE = 2048   # Buffer más grande para mejor captura
+AUDIO_FORMAT = "paInt16"
+AUDIO_CHANNELS = 1
+
+# Hotkey Configuration - Usando pynput GlobalHotKeys (más confiable)
+HOTKEY_RECORD = "<ctrl>+<shift>"  # Combinación confiable con pynput
+HOTKEY_STOP = "<ctrl>+<shift>"    # Mantiene el comportamiento de toggle
+
+# UI Configuration
+ICON_PATH = "assets/icon.png"
+NOTIFICATION_TIMEOUT = 2
+
+# Language Configuration - Simplificado: Español + Español Latinoamericano
+LANGUAGE_CODE = "es-ES"        # Español de España (idioma principal)
+ALTERNATIVE_LANGUAGE_CODES = [
+    "es-US",    # Español Latinoamericano (mejor que inglés genérico)
+]  # Solo un idioma alternativo para evitar confusiones
+
+# Speech Recognition Configuration - Optimizado para español con variante latinoamericana
+MAX_RECORDING_TIME = 120.0     # Máximo tiempo de grabación (2 minutos)
+SILENCE_THRESHOLD = 200        # Umbral de silencio más bajo (más sensible)
+SILENCE_DURATION = 10.0        # Segundos de silencio para detener (más tiempo)
+MIN_CONFIDENCE = 0.5           # Confianza mínima más baja para mejor detección
+
+# Debug Configuration
+DEBUG_MODE = True
+LOG_LEVEL = "INFO"
+
+# Configuración adicional para optimización
+USE_DIRECT_WRITE = False  # False = mejor compatibilidad
